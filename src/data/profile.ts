@@ -18,7 +18,7 @@ export const profile = {
 
   /** Hero sub-copy. Three facts, no narrative. */
   intro:
-    'Co-founder at Paylez, a rewards platform live in Poland. Research assistant on ' +
+    'CTO at Paylez, a rewards app live in Poland. Research assistant on ' +
     'land-productivity modelling under uncertainty. Studying world economics at UWED ' +
     'in Tashkent, and writing the software for everything I work on.',
 

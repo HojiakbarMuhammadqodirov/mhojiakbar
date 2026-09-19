@@ -76,7 +76,7 @@ export function Hero() {
         {/* -------------------------------------------------- name plate */}
         <div className="relative py-8 text-center sm:py-12">
           <h1 className="sr-only">
-            {profile.name} — co-founder at Paylez, research assistant, and student of
+            {profile.name} — CTO at Paylez, research assistant, and student of
             world economics at {profile.university.short}
           </h1>
 
@@ -107,7 +107,7 @@ export function Hero() {
           >
             <span className="h-1.5 w-1.5 shrink-0 animate-pulseDot rounded-full bg-clay" />
             <span className="font-mono text-[0.6rem] uppercase leading-relaxed tracking-[0.14em] text-muted sm:text-micro">
-              Paylez co-founder · UWED 2026 · $268,000 awarded
+              Paylez CTO · UWED 2026 · $268,000 awarded
             </span>
           </div>
         </div>

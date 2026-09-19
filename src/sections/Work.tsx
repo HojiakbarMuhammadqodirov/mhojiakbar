@@ -92,12 +92,14 @@ function Dossier({ p, index }: { p: Project; index: number }) {
                 : `translate3d(${wide ? (flip ? 34 : -34) : 0}px,26px,0)`,
             }}
           >
-            <div className="plate aspect-[16/10.4] w-full">
+            {/* 2:1 matches the shots in public/shots, which are cut to exactly
+                that ratio, so neither edge of a site's nav bar gets cropped. */}
+            <div className="plate aspect-[2/1] w-full">
               {p.shot && !broken ? (
                 <>
                   <img
                     src={p.shot}
-                    alt={`${p.name} — interface`}
+                    alt={`${p.name} — home page of the live site`}
                     loading="lazy"
                     decoding="async"
                     className="h-full w-full object-cover object-top transition-transform duration-[1400ms] ease-swift"
@@ -124,8 +126,10 @@ function Dossier({ p, index }: { p: Project; index: number }) {
                 <span className="font-mono text-[0.62rem] tabular-nums text-dim">
                   {String(index + 1).padStart(2, '0')}
                 </span>
-                <span className="h-2.5 w-px bg-white/12" />
-                <span className="font-mono text-[0.62rem] uppercase tracking-[0.14em] text-muted">
+                {/* On a phone the plate is ~175px tall and the full label
+                    covers half of it, so only the number stays. */}
+                <span className="hidden h-2.5 w-px bg-white/12 sm:block" />
+                <span className="hidden font-mono text-[0.62rem] uppercase tracking-[0.14em] text-muted sm:inline">
                   {p.kind}
                 </span>
               </div>
@@ -264,8 +268,8 @@ export function Work() {
           <div className="flex items-end lg:col-span-4">
             <Reveal delay={280}>
               <p className="max-w-[38ch] text-pretty leading-relaxed text-muted">
-                A live fintech platform in Poland, a plant-diagnosis app for farmers, a butcher’s
-                shop that was returning 500s. Each one is here for a single engineering decision.
+                A rewards app live in Poland, SAT and IELTS prep for Uzbek students, a 3D room
+                planner and a nutrition app. Each one is here for a single engineering decision.
               </p>
             </Reveal>
           </div>

@@ -73,7 +73,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" 
   <rect x="72" y="436" width="600" height="1" fill="#FFFFFF" fill-opacity="0.10"/>
   ${statBlocks}
 
-  <text x="72" y="590" font-family="Consolas, monospace" font-size="15" letter-spacing="2.4" fill="${DIM}">PAYLEZ CO-FOUNDER · UWED 2026</text>
+  <text x="72" y="590" font-family="Consolas, monospace" font-size="15" letter-spacing="2.4" fill="${DIM}">PAYLEZ CTO · UWED 2026</text>
 </svg>`
 
 await sharp(Buffer.from(svg)).png({ compressionLevel: 9 }).toFile(join(root, 'public', 'og.png'))

@@ -21,122 +21,131 @@ export const projects: Project[] = [
   {
     id: 'paylez',
     name: 'Paylez',
-    sub: 'Co-founder · loyalty and rewards platform, Kraków',
+    sub: 'CTO · rewards and relocation app for newcomers to Poland, Kraków',
     year: '2025 — now',
-    kind: 'Platform · Web · Mobile · Backend',
+    kind: 'Platform · Web · Backend · Mobile',
     status: 'Live',
     accent: 'water',
     blurb:
-      'A rewards platform for migrants and residents in Poland: play games, earn points, ' +
-      'redeem them at the counter of a local business. I co-founded it and build its three ' +
-      'surfaces — the live web app, a ground-up React rebuild with its own Node backend, and ' +
-      'a Flutter client for both sides of the till.',
+      'An app for people who have just moved to Poland. Short daily games earn points, and the ' +
+      'points become vouchers scanned at a partner business’s till. Around that sit a guide to ' +
+      'banks, clinics, housing and paperwork, a currency converter, and a dashboard for the ' +
+      'businesses that fund the vouchers. I joined as project manager in 2025 and became CTO in ' +
+      '2026; I led the React rebuild of the web app, wrote most of the Node backend it runs on, ' +
+      'and am building the Flutter app.',
     problem:
-      'A till and a ledger have to agree to the grosz, over flaky phone connections, while a ' +
-      'customer stands waiting at a counter.',
+      'Points here turn into real discounts at a shop counter, so anything the phone is trusted ' +
+      'to decide is something a user can cheat — and a retry on a weak connection must never pay ' +
+      'out twice.',
     solution:
-      'Money is an integer in minor units end to end — there is no path from a floating-point ' +
-      'number to the wire. Every value-moving request carries an idempotency key generated once ' +
-      'per attempt and reused on every retry, and an outbox replays queued redemptions stamped ' +
-      'with when the person acted, not when the request left the phone.',
+      'The server decides everything of value. A game round that can earn points reaches the ' +
+      'phone without its answers, and every move is judged server-side. The points balance is ' +
+      'derived from an append-only ledger, where a reversal is a new entry and never an edit. ' +
+      'Money travels as whole grosz, never a float, and every request that moves value carries ' +
+      'an idempotency key made once, when the person acts — so a retry is recorded once.',
     highlights: [
-      'Backend with zero runtime dependencies — 112 API paths on node:sqlite, node:http and node:crypto, with a generated OpenAPI spec that cannot drift from the route table',
-      'Points ledger where the balance is derived and reversals are compensating entries, never mutations — plus FIFO point expiry and a three-state budget pool',
-      'The device never holds an answer: a quiz round arrives as questions without answers, each move judged server-side, with a test asserting there is nowhere for an answer to live',
-      'A textureless hero globe in three draw calls — coastlines meshed from Natural Earth polygons, the whole route network merged into one animated strip, no models and no image assets',
-      'Seven locales — English, Polish, Russian, Ukrainian, Uzbek, Turkish, Azerbaijani — each pricing the B2B page in its own currency',
+      'Redeeming at the till is a single database transaction — points, stamp and discount are all written or none are — with the check inside the write itself, so two tills confirming the same code at the same moment cannot pay it out twice',
+      'A Flutter app with a customer side and a venue-owner side on one account; a scan or game move made without signal waits in a queue with the moment it happened, and is sent once the phone reconnects',
+      'Five languages — English, Polish, Uzbek, Russian and Ukrainian — with the business page priced in each reader’s own currency, from złoty to so’m',
     ],
-    stack: ['React 19', 'TypeScript', 'Flutter / Dart', 'Node 22', 'SQLite', 'Three.js', 'GLSL'],
-    metrics: [
-      { value: '112', label: 'API paths' },
-      { value: '0', label: 'runtime deps' },
-      { value: '7', label: 'languages' },
-    ],
+    stack: ['React 19', 'TypeScript', 'Node 22', 'PostgreSQL', 'Flutter / Dart', 'Three.js'],
     href: 'https://pay-lez.com',
-    shot: './shots/paylez-b2b.webp',
+    shot: './shots/paylez.webp',
   },
   {
     id: 'lumea',
     name: 'Lumea',
-    sub: 'SAT & IELTS preparation platform',
-    year: '2025',
-    kind: 'Platform · EdTech',
-    status: 'Live',
+    sub: 'SAT & IELTS prep for students in Uzbekistan',
+    year: '2026',
+    kind: 'Full-stack · EdTech',
+    status: 'Prototype',
     accent: 'clay',
     blurb:
-      'The platform I wish had existed while I was studying for my own 1510. A Bluebook-style ' +
-      'digital test runner, lessons, progress tracking, a leaderboard and direct chat with a ' +
-      'teacher — with an admin panel behind it and a trilingual landing site in front.',
+      'The platform I wish had existed while I was studying for my own 1510. The public site, ' +
+      'in Uzbek and English, explains both exams, walks through a sample SAT and IELTS topic, ' +
+      'and turns a self-assessment into a week-by-week study plan. Behind the login are a ' +
+      'student dashboard, a Bluebook-style test screen, chat with an assigned teacher, and ' +
+      'panels for teachers and admins.',
     problem:
       'Practising for the digital SAT on paper teaches you the wrong muscle memory.',
     solution:
-      'A test runner that behaves like the real thing: per-module timers, passage highlighter, ' +
-      'question review grid and score submission. Including a graphing calculator built from ' +
-      'scratch — a custom expression parser, multi-expression plotting, pan and zoom, and an ' +
-      'on-screen maths keypad — because the real exam ships one and no library matched it.',
+      'A test screen with Bluebook’s tools: a resizable passage pane, a highlighter with three ' +
+      'colours and underline, an answer eliminator, mark-for-review, a question navigator that ' +
+      'shows what is unanswered or flagged, a line reader and a timer you can hide. The fiddly ' +
+      'part was the highlighter — a selection that crosses element boundaries cannot simply be ' +
+      'wrapped, so it falls back to extracting and re-inserting the range, and each question ' +
+      'keeps its own marked-up passage so highlights survive moving between questions.',
     highlights: [
-      'Desmos-style graphing calculator written from zero, no third-party maths library',
-      'Role-aware REST API across student, teacher and admin — 25 endpoints, JWT, bcrypt, Helmet and rate limiting',
-      'Trilingual EN / UZ / RU throughout, plus standalone IELTS reading and listening papers',
+      'Student, teacher and admin workspaces on one Express API, with roles enforced by the server rather than hidden in the interface — a teacher sees and messages only their own students, and no request can change anyone’s role',
+      'Built for Uzbek students first: Uzbek by default with an English switch, prices in so’m, exam countdowns in Tashkent time, and step-by-step registration guides for the College Board and British Council / IDP',
+      'A study planner anyone can use without signing up: rate yourself on the eight SAT skill areas, or enter four IELTS band scores and an exam date, and it lays out up to eight weeks, weakest areas first',
     ],
-    stack: ['React', 'Express', 'JWT', 'Tailwind', 'Vercel'],
-    metrics: [
-      { value: '46', label: 'students taught' },
-      { value: '760+', label: 'their SAT Math' },
-    ],
-    href: 'https://lumea-nu.vercel.app',
-    shot: './shots/lumea-chat.webp',
+    stack: ['React', 'Vite', 'Tailwind', 'Express', 'JWT', 'bcrypt'],
+    href: 'https://lumea-tawny.vercel.app',
+    shot: './shots/lumea.webp',
   },
   {
     id: 'framespace',
     name: 'FrameSpace',
-    sub: 'Design your room before you buy the furniture',
-    year: '2025',
+    sub: 'Plan a room in 3D before you buy the furniture',
+    year: '2026',
     kind: '3D · Full-stack',
-    status: 'Live',
+    status: 'Prototype',
     accent: 'water',
     blurb:
-      'Set your room’s dimensions, windows and doors, then drag furniture into a live 3D ' +
-      'viewport, recolour it, rotate it, and export the result — with a shopping list — to PDF.',
+      'A room planner in Uzbek and English. Enter the room’s size, add its windows and doors, ' +
+      'then drag furniture onto the floor of a 3D view, turn it, resize it and change its ' +
+      'colour. A cart adds up what you placed and exports the list as a PDF, and a finished ' +
+      'design can be shared as a read-only page.',
     problem:
-      'Every 3D furniture tool starts by downloading a hundred megabytes of models.',
+      'Every piece in the planner has to match its product’s real dimensions and change colour ' +
+      'on the spot, without a 3D model file for every item in the catalogue.',
     solution:
-      'Nothing is downloaded. Every piece of furniture is generated procedurally in code — ' +
-      'geometry and materials both — so the catalogue loads instantly and a colour or material ' +
-      'change is a parameter, not a new asset. Recommendations are honest rule-based scoring over ' +
-      'room area, window count, style tags and budget, and each one explains itself in a sentence.',
+      'Furniture is built in code, not loaded. Nine builders — sofa, chair, table, bed, ' +
+      'shelving, TV stand, lamp, rug and plant — assemble each piece from its catalogue ' +
+      'dimensions, and wood grain and fabric weave are drawn onto a canvas at runtime. A colour ' +
+      'change rebuilds one mesh; turning and resizing are just transforms. Recommendations are ' +
+      'rule-based: each item is scored on style, room type, floor space, windows, budget and ' +
+      'rating, and comes back with the reasons it scored well.',
     highlights: [
-      'Hand-written Three.js renderer with all scene lifecycle isolated from React components',
-      'A database guard returns a clean 503 instead of hanging, and the furniture route sits deliberately outside it so a bundled fallback catalogue keeps the app usable offline',
-      'Design versioning, shareable read-only pages and PDF export',
+      'Drag-to-place by casting the cursor onto the floor plane, with optional grid snap, undo and redo, a first-person walk mode and a time-of-day lighting slider',
+      'If the database is unreachable the API still starts: routes that need it return a clean 503, while the catalogue route sits outside that guard and serves a bundled copy, so the shop stays browsable',
+      'Shared designs sit behind a random 128-bit link, and every save keeps a snapshot of the previous layout on the server',
     ],
     stack: ['React', 'TypeScript', 'Three.js', 'Zustand', 'Express', 'MongoDB'],
-    href: 'https://framespace-org.vercel.app',
+    shot: './shots/framespace.webp',
   },
   {
     id: 'aisnackhub',
     name: 'AI Snack Hub',
-    sub: 'The InnoWeek project — nutrition for Uzbekistan',
-    year: '2025',
-    kind: 'AI · Health',
-    status: 'Shipped',
+    sub: 'Nutrition and fitness web app for Uzbekistan',
+    year: '2026',
+    kind: 'Web app · Health',
+    status: 'Prototype',
     accent: 'clay',
     blurb:
-      'A vending concept turned health app: thirty-day training and diet plans, BMI and calorie ' +
-      'tools built over a food table that actually contains Uzbek dishes, and a map of nearby ' +
-      'stores stocking each product.',
+      'A web app for people in Uzbekistan who want to lose weight, gain weight or improve their ' +
+      'height, in English, Russian and Uzbek. It has a catalogue of 24 foods and supplements ' +
+      'sold locally, a map of Tashkent shops likely to stock each one, a calorie counter that ' +
+      'includes plov, samsa and manti, a BMI calculator, and a personal dashboard for logging ' +
+      'weight and water. Its Claude-backed features — 30-day workout and diet plans, a chat ' +
+      'coach and a recipe generator — are built but not switched on in the public demo.',
     problem:
-      'Every fitness app assumes you eat like an American and read English.',
+      'No shop publishes its stock, so “where can I buy this near me” cannot be a simple lookup.',
     solution:
-      'A food dataset with local dishes in it, three full locales where product names themselves ' +
-      'are stored as objects rather than strings, and generated plans that make an optimisation ' +
-      'problem feel like a single question. Computational design means hiding complexity, not showcasing it.',
+      'It estimates instead, and says so. Each product has a likelihood of being on the shelf ' +
+      'at six kinds of store — supermarket, hypermarket, bazaar, sports shop, pharmacy and local ' +
+      'grocery. The map takes the visitor’s location, measures the distance to 25 mapped ' +
+      'Tashkent stores, keeps those inside the chosen radius, and labels each from “very likely” ' +
+      'to “unlikely”, with directions through Google or Yandex Maps.',
     highlights: [
-      'Weight chart with a goal line, moving average and target-date projection — drawn as raw SVG, no charting library',
-      'Every colour flows through CSS custom properties, with theme resolved before first paint so dark-mode users never see a white flash',
-      'Full EN / RU / UZ coverage down to the data layer',
+      'Weight chart drawn in plain SVG with no charting library — a goal line, a moving average over the last seven entries, and the date you reach your goal at your current rate',
+      'Food and product names are stored in all three languages, not only the interface — plov reads Плов in Russian and Palov in Uzbek',
+      'The Claude prompts fix the headings of every reply, so a generated plan splits into week-by-week tabs and a recipe into ingredients, steps and nutrition',
     ],
-    stack: ['React 19', 'Vite', 'Tailwind', 'i18next', 'Leaflet', 'Claude API'],
+    stack: ['React 19', 'Vite', 'Tailwind', 'React Router', 'i18next', 'Leaflet', 'Claude API'],
+    href: 'https://ai-snack-hub.vercel.app',
+    shot: './shots/aisnackhub.webp',
   },
 ]
 
@@ -152,37 +161,37 @@ export type SideItem = {
 export const sideWork: SideItem[] = [
   {
     name: 'Learnova German',
-    note: '150-day A1→B1 German course. Runtime translation engine keyed by the English original, so a missing string costs one line, never a page.',
+    note: 'Self-study German from A1 to B1: 20 weekly units laid out as 150 daily lessons, with every word and phrase read aloud by the browser’s speech engine. The whole site switches between English and Uzbek, translated in the browser from one dictionary keyed by the English text.',
     stack: 'Vanilla JS · Web Speech',
-    year: '2025',
+    year: '2026',
     href: 'https://german-learnova.vercel.app',
   },
   {
     name: 'Cadrien',
-    note: 'Haute-horlogerie brand page. Everything in one 45 KB HTML file plus media, with Lenis inertial scroll.',
+    note: 'Scroll-driven brand page for a concept Geneva watch house — a video hero, GSAP ScrollTrigger reveals, Lenis smooth scrolling and a canvas gold-dust layer, with all of its own code in one 45 KB HTML file.',
     stack: 'GSAP · Lenis',
-    year: '2025',
+    year: '2026',
     href: 'https://cadrien.vercel.app',
   },
   {
     name: 'John Tamo',
-    note: 'Barbershop one-pager with a Three.js golden-scissors hero and GSAP scroll choreography. Every library vendored locally — no CDN calls at runtime.',
+    note: 'One-page barbershop site in Uzbek and English. The hero is a pair of gold scissors modelled in Three.js from basic shapes; they follow the scroll, take a new pose in every section and snip shut at the booking form.',
     stack: 'Three.js · GSAP',
-    year: '2025',
+    year: '2026',
     href: 'https://barbershop-one-iota.vercel.app',
   },
   {
     name: 'Ember Café',
-    note: 'One-page café site — menu, gallery, map and a reservation form that degrades to a pre-filled email when no form service is configured.',
+    note: 'One-page café site with a menu, drag-to-scroll photo gallery, map and table-booking form. With no form service connected, a booking opens the visitor’s email app with the request already written.',
     stack: 'Vanilla JS',
-    year: '2025',
+    year: '2026',
     href: 'https://caffee-omega.vercel.app',
   },
   {
     name: 'CounterAtack',
-    note: 'Browser bomb-defusal FPS. Bots across four difficulty tiers, full round economy, every model and sound generated at runtime — zero external assets.',
-    stack: 'Three.js · WebAudio',
-    year: '2025',
+    note: 'Counter-Strike-style bomb-defusal shooter in the browser, against bots on four difficulty levels, with a round-by-round money economy. Every model is built in code from pixel-art grids and every sound is synthesised live, so it ships with no asset files.',
+    stack: 'Three.js · Web Audio',
+    year: '2026',
   },
 ]
 
@@ -213,12 +222,13 @@ export const research = [
 
 export const experience = [
   {
-    role: 'Co-founder',
+    role: 'CTO',
     org: 'Paylez — Kraków, Poland',
     period: '2025 — now',
     body:
-      'Co-founded a loyalty and rewards platform for migrants and residents in Poland, and build ' +
-      'its web app, its Flutter client and a Node backend with no runtime dependencies.',
+      'Joined a rewards and relocation app for newcomers to Poland as project manager in June ' +
+      '2025, and became CTO in May 2026. Led the React rebuild of its web app, wrote most of the ' +
+      'Node and PostgreSQL backend it runs on, and am building its Flutter app.',
   },
   {
     role: 'Head of Media — China delegation',

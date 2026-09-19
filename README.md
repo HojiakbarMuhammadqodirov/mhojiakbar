@@ -1,6 +1,6 @@
 # Hojiakbar Muhammadkodirov — personal site
 
-A 3D personal CV for Hojiakbar Muhammadkodirov — co-founder at Paylez, research
+A 3D personal CV for Hojiakbar Muhammadkodirov — CTO at Paylez, research
 assistant, and a student of world economics at UWED in Tashkent. Dark, editorial,
 and built around one idea from his own research: **a number is worth less than a
 number plus how much you trust it.**
@@ -153,9 +153,11 @@ node scripts/og-image.mjs          # public/og.png social card
 ```
 
 Sources live in `assets-source/`, which is gitignored — it holds the original
-photograph, the signature scan, and the screenshots that aren't currently used
-on the page (`assets-source/unused-shots/`). Only images the page actually
-references are kept in `public/`, so the deploy stays lean.
+photograph, the signature scan, Hojiakbar's own home-page screenshots of each
+live project (`assets-source/screenshots/`, which `build-shots.mjs` cuts to 2:1
+to match the Work plate), and the older shots that aren't used on the page
+(`assets-source/unused-shots/`). Only images the page actually references are
+kept in `public/`, so the deploy stays lean.
 
 ---
 
@@ -163,10 +165,18 @@ references are kept in `public/`, so the deploy stays lean.
 
 - **Section order** puts the work first: Hero → Work → Research → Path → Record →
   Contact. The nav mirrors it.
-- **Every project links out.** URLs were taken from the deployed sites on his
-  GitHub and each one was checked for a 200 before being added. `AI Snack Hub`
-  and `CounterAtack` have no `href` because neither is deployed — add one to
+- **Project copy is checked against the live sites, not the READMEs.** In
+  September 2026 every claim in `src/data/projects.ts` was read against the
+  deployed page and then the source. A 200 is not enough: the old Lumea link
+  returned 200 while serving somebody else's shop. Links now point at
+  `pay-lez.com`, `lumea-tawny.vercel.app` and `ai-snack-hub.vercel.app`.
+  FrameSpace has no `href` because its URL now serves a different app, and
+  CounterAtack has none because it isn't deployed. Add one to
   `src/data/projects.ts` and the card picks it up automatically.
+- **No vanity counts.** Route totals, dependency counts and figures a site
+  hard-codes for marketing (user numbers, partner counts) stay off the page.
+  A project is described by what it does, who it is for, and one engineering
+  decision.
 - **The path section carries dates, not anecdotes** — Namangan 2008, Tashkent
   2010, Fergana 2014, School №9 from 2015, the Specialized Muhammad al-Khwarizmi
   School from 2020, and UWED from 2026.

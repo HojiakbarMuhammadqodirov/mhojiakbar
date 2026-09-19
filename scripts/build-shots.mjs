@@ -1,63 +1,42 @@
 import sharp from 'sharp';
 import fs from 'node:fs';
 
+// Home-page screenshots of each live deployment, taken by Hojiakbar himself.
+// The originals sit in assets-source/screenshots (gitignored); the page only
+// ever sees the webp copies written to public/shots.
+const SRC = 'D:/Other files/Projects/hojiakbar/assets-source/screenshots';
 const OUT = 'D:/Other files/Projects/hojiakbar/public/shots';
 fs.mkdirSync(OUT, { recursive: true });
 
-const G = 'D:/Other files/Projects/Globe';
-const L = 'D:/Other files/Projects/Lumea';
-const C = 'D:/Other files/Projects/Cadrien';
-
-// The "Активация Windows" watermark tops out at ~86% of the frame height, so
-// 13% leaves a sliver; 17% clears it with margin (also kills the PWA toast).
-const CROP_BOTTOM = 0.18;
-// admin-analytics1 also carries an "Install Paylez" PWA toast whose top edge sits
-// at y=697 of 921, so it needs a deeper crop than the watermark alone requires.
-const CROP_TOAST = 0.26;
+// Every shot is cut to exactly 2:1 from the top, matching the aspect-[2/1]
+// plate in Work.tsx, so the browser never has to crop the nav off either side.
+// The captures are within a few pixels of 2:1 already, except Lumea's, which
+// loses 26px of empty background below its subtitle.
+const RATIO = 2;
+const MAX_W = 1600;
 
 const jobs = [
-  { src: `${G}/landing/screenshots/admin-b2b1.png`,       out: 'paylez-b2b.webp',       w: 1600, crop: CROP_BOTTOM },
-  { src: `${G}/landing/screenshots/admin-analytics8.png`, out: 'paylez-vouchers.webp',  w: 1600, crop: CROP_BOTTOM },
-  { src: `${G}/landing/screenshots/admin-analytics4.png`, out: 'paylez-deals.webp',     w: 1600, crop: CROP_BOTTOM },
-  { src: `${G}/landing/screenshots/admin-analytics1.png`, out: 'paylez-analytics.webp', w: 1600, crop: CROP_TOAST },
-  { src: `${G}/landing/screenshots/learn1.png`,           out: 'paylez-learn.webp',     w: 1600, crop: CROP_BOTTOM },
-
-  { src: `${G}/public/logo/logo-light.png`,               out: 'paylez-mark.webp',      w: 512, square: true },
-  { src: `${L}/.codex-pdf/renders-satoplam/p1.png`,       out: 'lumea-satophlam.webp',  w: 1000 },
-  { src: `${L}/client/public/images/screenshots/chat.png`,out: 'lumea-chat.webp',       w: 1600 },
-  { src: `${C}/assets/still-dial.jpg`,                    out: 'cadrien-dial.webp',     w: 1600 },
-  { src: `${C}/assets/still-gears.jpg`,                   out: 'cadrien-gears.webp',    w: 1600 },
-  { src: 'D:/Other files/Projects/FlexCamp/flexcamp/public/photos/highlight1.jpg', out: 'flexcamp.webp', w: 1600 },
-  { src: 'D:/Other files/Projects/Meat Business/ofarm-web/static/products/black-angus-rib-eye-steak.jpg', out: 'ofarm.webp', w: 1600 },
-  { src: 'D:/Other files/Projects/FrameSpace/frontend/public/logo.png', out: 'framespace-logo.webp', w: 512 },
+  { src: 'paylez.png', out: 'paylez.webp' },
+  { src: 'lumea.png', out: 'lumea.webp' },
+  { src: 'framespace.png', out: 'framespace.webp' },
+  { src: 'aisnackhub.png', out: 'aisnackhub.webp' },
 ];
 
-const missing = [];
 for (const j of jobs) {
-  if (!fs.existsSync(j.src)) { missing.push(j.src); console.log(`MISSING  ${j.src}`); continue; }
+  const path = `${SRC}/${j.src}`;
+  const meta = await sharp(path).metadata();
 
-  const meta = await sharp(j.src).metadata();
-  let p = sharp(j.src);
+  const width = Math.min(meta.width, Math.floor(meta.height * RATIO / 2) * 2);
+  const height = Math.round(width / RATIO);
+  let p = sharp(path).extract({ left: Math.floor((meta.width - width) / 2), top: 0, width, height });
 
-  if (j.crop) {
-    const keep = Math.round(meta.height * (1 - j.crop));
-    p = p.extract({ left: 0, top: 0, width: meta.width, height: keep });
-  }
+  // Downscale only — the Lumea capture is 1240 wide and upscaling it would
+  // just blur the type.
+  if (width > MAX_W) p = p.resize({ width: MAX_W, kernel: 'lanczos3' });
 
-  if (j.square) {
-    p = p.resize({ width: j.w, height: j.w, fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 }, kernel: 'lanczos3' });
-  } else if (meta.width > j.w) {
-    p = p.resize({ width: j.w, kernel: 'lanczos3' });
-  } else {
-    p = p.resize({ width: j.w, kernel: 'lanczos3' }); // upscale small logos to the requested width
-  }
-
-  await p.webp({ quality: 80, effort: 6, alphaQuality: 100 }).toFile(`${OUT}/${j.out}`);
+  await p.webp({ quality: 82, effort: 6 }).toFile(`${OUT}/${j.out}`);
 
   const m = await sharp(`${OUT}/${j.out}`).metadata();
   const sz = fs.statSync(`${OUT}/${j.out}`).size;
-  console.log(`${j.out.padEnd(24)} ${(m.width + 'x' + m.height).padEnd(11)} ${String(sz).padStart(8)} B   <- ${meta.width}x${meta.height}${j.crop ? ` (cropped ${Math.round(j.crop * 100)}% off bottom)` : ''}`);
+  console.log(`${j.out.padEnd(18)} ${(m.width + 'x' + m.height).padEnd(10)} ${String(sz).padStart(7)} B   <- ${meta.width}x${meta.height}`);
 }
-
-if (missing.length) console.log('\nMISSING SOURCES:\n' + missing.join('\n'));
-else console.log('\nall sources present');
