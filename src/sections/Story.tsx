@@ -8,8 +8,6 @@ import { profile } from '../data/profile'
  * does the talking.
  */
 export function Story() {
-  const now = profile.path[profile.path.length - 1]
-
   return (
     <section id="story" className="relative py-30 sm:py-42">
       <div
@@ -41,7 +39,7 @@ export function Story() {
           <div className="flex items-end lg:col-span-5">
             <Reveal delay={280}>
               <p className="max-w-[40ch] text-pretty text-lede font-light text-muted">
-                Four cities and four schools, ending at a desk in Tashkent. The dates are the
+                Three cities and two schools, ending at a desk in Tashkent. The dates are the
                 whole of it.
               </p>
             </Reveal>
@@ -63,13 +61,13 @@ export function Story() {
                       <div>
                         <div className="font-mono text-micro uppercase text-dim">Currently</div>
                         <div className="mt-1.5 font-mono text-[0.82rem] text-muted">
-                          {profile.university.short} · {now.place}
+                          CTO · Paylez
                         </div>
                       </div>
                       <div className="text-right">
                         <div className="font-mono text-micro uppercase text-dim">Since</div>
                         <div className="mt-1.5 font-display text-[1.35rem] leading-none text-ink">
-                          {profile.university.from}
+                          2026
                         </div>
                       </div>
                     </div>
@@ -106,27 +104,6 @@ export function Story() {
               ))}
             </ol>
             <div className="h-px bg-white/[0.055]" aria-hidden />
-
-            {/* Current study, given its own weight. */}
-            <Reveal y={18} delay={120}>
-              <div className="mt-10 shell">
-                <div className="plate p-6 sm:p-8">
-                  <div className="flex items-baseline gap-3">
-                    <span className="eyebrow">Reading now</span>
-                    <span className="h-px flex-1 bg-white/[0.06]" />
-                    <span className="font-mono text-micro tabular-nums text-clay">
-                      {profile.university.from}—
-                    </span>
-                  </div>
-                  <h3 className="mt-5 font-display text-d3 font-light leading-tight text-ink">
-                    {profile.university.name}
-                  </h3>
-                  <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">
-                    {profile.university.major}
-                  </p>
-                </div>
-              </div>
-            </Reveal>
           </div>
         </div>
       </div>

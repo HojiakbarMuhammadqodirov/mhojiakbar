@@ -3,6 +3,7 @@ import { Globe3D } from '../three/Lazy'
 import { Action } from '../components/Chrome'
 import { profile } from '../data/profile'
 import { offers, origin, scores } from '../data/credentials'
+import { papers } from '../data/projects'
 import { scrollTo } from '../lib/motion'
 
 const HEADLINE = [
@@ -68,16 +69,16 @@ export function Hero() {
             <Coordinates />
           </div>
           <div className="hidden flex-col items-end gap-1.5 sm:flex">
-            <span className="text-muted">World Economics</span>
-            <span>{profile.university.short} · {profile.university.from}</span>
+            <span className="text-muted">Co-author</span>
+            <span>{papers.length} papers · 2026</span>
           </div>
         </div>
 
         {/* -------------------------------------------------- name plate */}
         <div className="relative py-8 text-center sm:py-12">
           <h1 className="sr-only">
-            {profile.name} — CTO at Paylez, research assistant, and student of
-            world economics at {profile.university.short}
+            {profile.name} — co-founder and CTO of Paylez, research assistant, and co-author of
+            three papers
           </h1>
 
           <div aria-hidden className="mask-line overflow-hidden">
@@ -107,7 +108,7 @@ export function Hero() {
           >
             <span className="h-1.5 w-1.5 shrink-0 animate-pulseDot rounded-full bg-clay" />
             <span className="font-mono text-[0.6rem] uppercase leading-relaxed tracking-[0.14em] text-muted sm:text-micro">
-              Paylez CTO · UWED 2026 · $268,000 awarded
+              Paylez co-founder & CTO · Research assistant · $268,000 awarded
             </span>
           </div>
         </div>

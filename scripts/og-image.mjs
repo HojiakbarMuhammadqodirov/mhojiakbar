@@ -28,7 +28,7 @@ const statBlocks = stats
     const x = 72 + i * 150
     return `
       <text x="${x}" y="512" font-family="Georgia, serif" font-size="52" fill="${INK}">${value}</text>
-      <text x="${x}" y="544" font-family="Consolas, monospace" font-size="15" letter-spacing="2.6" fill="${DIM}">${label}</text>`
+      <text x="${x}" y="544" font-family="Consolas, Menlo, monospace" font-size="15" letter-spacing="2.6" fill="${DIM}">${label}</text>`
   })
   .join('')
 
@@ -63,7 +63,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" 
   <circle cx="960" cy="315" r="252" fill="none" stroke="#4E93A8" stroke-opacity="0.28" stroke-width="1"/>
   <circle cx="884" cy="228" r="5" fill="${CLAY}"/>
 
-  <text x="72" y="120" font-family="Consolas, monospace" font-size="16" letter-spacing="3.4" fill="${DIM}">TASHKENT, UZBEKISTAN — 41.30°N 69.24°E</text>
+  <text x="72" y="120" font-family="Consolas, Menlo, monospace" font-size="16" letter-spacing="3.4" fill="${DIM}">TASHKENT, UZBEKISTAN — 41.30°N 69.24°E</text>
 
   <text x="72" y="248" font-family="Georgia, serif" font-size="86" fill="${INK}" letter-spacing="-2">Hojiakbar</text>
   <text x="72" y="330" font-family="Georgia, serif" font-size="62" fill="${INK}" fill-opacity="0.86" letter-spacing="-1.5">Muhammadkodirov</text>
@@ -73,7 +73,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" 
   <rect x="72" y="436" width="600" height="1" fill="#FFFFFF" fill-opacity="0.10"/>
   ${statBlocks}
 
-  <text x="72" y="590" font-family="Consolas, monospace" font-size="15" letter-spacing="2.4" fill="${DIM}">PAYLEZ CTO · UWED 2026</text>
+  <text x="72" y="590" font-family="Consolas, Menlo, monospace" font-size="15" letter-spacing="2.4" fill="${DIM}">PAYLEZ CTO · RESEARCH ASSISTANT</text>
 </svg>`
 
 await sharp(Buffer.from(svg)).png({ compressionLevel: 9 }).toFile(join(root, 'public', 'og.png'))

@@ -1,9 +1,7 @@
 # Hojiakbar Muhammadkodirov — personal site
 
-A 3D personal CV for Hojiakbar Muhammadkodirov — CTO at Paylez, research
-assistant, and a student of world economics at UWED in Tashkent. Dark, editorial,
-and built around one idea from his own research: **a number is worth less than a
-number plus how much you trust it.**
+A 3D personal CV for Hojiakbar Muhammadkodirov — co-founder and CTO of Paylez, research
+assistant, and co-author of three papers. Dark and editorial.
 
 ---
 
@@ -42,9 +40,9 @@ Before going live, set the real domain in two places in `index.html`:
 ```
 src/
 ├── data/            ← all content lives here, nothing is hard-coded in a component
-│   ├── profile.ts       name, the dated path, university, languages, contact
+│   ├── profile.ts       name, the dated path, languages, contact
 │   ├── credentials.ts   the ten offers (with lat/lon), test scores, honours
-│   └── projects.ts      featured projects (with live URLs), side work, research, experience
+│   └── projects.ts      featured projects (with live URLs), side work, research, papers, experience
 ├── three/
 │   ├── land.ts          rasterises Natural Earth polygons → land-only point cloud
 │   ├── Globe.tsx        the dot globe: shaders, great-circle arcs, markers
@@ -90,6 +88,7 @@ it with:
 
 ```bash
 node scripts/build-mask.mjs
+node scripts/trim-mask.mjs     # removes the loose strand of hair at the top
 ```
 
 ### Performance
@@ -137,6 +136,16 @@ entries — InnoWeek and Taekwondo — are marked `verified: false` because no
 certificate for them was in the folder. They are listed plainly, with no claim
 the paperwork doesn't support.
 
+**The research images are illustrations.** `scripts/build-research.mjs` compiles
+`scripts/research/salinity.cpp`, runs it on a synthetic field, and draws the two
+3D views and two code shots from it. They are not the laboratory's code or data,
+and the section says so. To show real material, replace the files in
+`public/research/` and remove that note from `Research.tsx`.
+
+**The three papers** are transcribed from the certificates in the admissions
+folder and from the published records their QR codes open (authors, pages, DOIs).
+The English titles are translations; the published Uzbek title is under each.
+
 ---
 
 ## Regenerating assets
@@ -147,16 +156,17 @@ Image processing is done once, at authoring time, with `sharp`
 ```bash
 node scripts/build-portrait.mjs    # public/portrait.webp + @2x
 node scripts/build-mask.mjs        # public/portrait-mask.png (particle seed)
+node scripts/trim-mask.mjs         # takes the loose hair strand off the mask
+node scripts/build-research.mjs    # public/research/*.webp (needs a C++17 compiler)
 node scripts/build-signature.mjs   # public/signature.png (white on transparent)
 node scripts/build-shots.mjs       # public/shots/*.webp
 node scripts/og-image.mjs          # public/og.png social card
 ```
 
 Sources live in `assets-source/`, which is gitignored — it holds the original
-photograph, the signature scan, Hojiakbar's own home-page screenshots of each
-live project (`assets-source/screenshots/`, which `build-shots.mjs` cuts to 2:1
-to match the Work plate), and the older shots that aren't used on the page
-(`assets-source/unused-shots/`). Only images the page actually references are
+photograph and the signature scan. Hojiakbar's own screenshots, three for each
+project, live in `Projects/`, also gitignored; `build-shots.mjs` makes the web
+copies. Only images the page actually references are
 kept in `public/`, so the deploy stays lean.
 
 ---
@@ -167,10 +177,11 @@ kept in `public/`, so the deploy stays lean.
   Contact. The nav mirrors it.
 - **Project copy is checked against the live sites, not the READMEs.** In
   September 2026 every claim in `src/data/projects.ts` was read against the
-  deployed page and then the source. A 200 is not enough: the old Lumea link
-  returned 200 while serving somebody else's shop. Links now point at
-  `pay-lez.com`, `lumea-tawny.vercel.app` and `ai-snack-hub.vercel.app`.
-  FrameSpace has no `href` because its URL now serves a different app, and
+  deployed page and then the source. A 200 is not enough: an old link can return
+  200 while serving somebody else's site. Links now point at `pay-lez.com` and
+  `ai-snack-hub.vercel.app`.
+  FrameSpace was rewritten in December 2026 from the `framespace-org` code.
+  It has no `href` because its URL now serves a different app, and
   CounterAtack has none because it isn't deployed. Add one to
   `src/data/projects.ts` and the card picks it up automatically.
 - **No vanity counts.** Route totals, dependency counts and figures a site
@@ -178,5 +189,5 @@ kept in `public/`, so the deploy stays lean.
   A project is described by what it does, who it is for, and one engineering
   decision.
 - **The path section carries dates, not anecdotes** — Namangan 2008, Tashkent
-  2010, Fergana 2014, School №9 from 2015, the Specialized Muhammad al-Khwarizmi
-  School from 2020, and UWED from 2026.
+  2010, Fergana 2014, School №9 from 2015, and the Specialized Muhammad
+  al-Khwarizmi School from 2021.

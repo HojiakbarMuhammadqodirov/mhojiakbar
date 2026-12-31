@@ -66,9 +66,12 @@ function Dossier({ p, index }: { p: Project; index: number }) {
   const flip = index % 2 === 1
   const [ref, seen] = useInView<HTMLDivElement>()
   const [hot, setHot] = useState(false)
-  // A 404 or a decode failure used to hide the <img> and leave a bare
-  // plate behind it; now it falls through to the typographic Placard.
-  const [broken, setBroken] = useState(false)
+  const [pick, setPick] = useState(0)
+  // A 404 or a decode failure falls through to the typographic Placard
+  // instead of leaving a bare plate.
+  const [broken, setBroken] = useState<string[]>([])
+  const shots = p.shots ?? []
+  const shot = shots[pick]
   const wide = useMinWidth(1024)
   const warm = p.accent === 'clay'
 
@@ -92,19 +95,18 @@ function Dossier({ p, index }: { p: Project; index: number }) {
                 : `translate3d(${wide ? (flip ? 34 : -34) : 0}px,26px,0)`,
             }}
           >
-            {/* 2:1 matches the shots in public/shots, which are cut to exactly
-                that ratio, so neither edge of a site's nav bar gets cropped. */}
-            <div className="plate aspect-[2/1] w-full">
-              {p.shot && !broken ? (
+            {/* The ratio of the captures themselves, so nothing gets cropped. */}
+            <div className="plate aspect-[2940/1602] w-full">
+              {shot && !broken.includes(shot.src) ? (
                 <>
                   <img
-                    src={p.shot}
-                    alt={`${p.name} — home page of the live site`}
+                    src={shot.src}
+                    alt={shot.alt}
                     loading="lazy"
                     decoding="async"
                     className="h-full w-full object-cover object-top transition-transform duration-[1400ms] ease-swift"
                     style={{ transform: hot ? 'scale(1.045)' : 'scale(1)' }}
-                    onError={() => setBroken(true)}
+                    onError={() => setBroken((b) => [...b, shot.src])}
                   />
                   <div
                     className="pointer-events-none absolute inset-0 transition-opacity duration-1000 ease-swift"
@@ -146,6 +148,36 @@ function Dossier({ p, index }: { p: Project; index: number }) {
               />
             </div>
           </div>
+
+          {shots.length > 1 && (
+            <div
+              className="mt-3 grid grid-cols-3 gap-3 transition-opacity duration-[1100ms] ease-swift"
+              style={{ opacity: seen ? 1 : 0 }}
+            >
+              {shots.map((s, i) => (
+                <button
+                  key={s.src}
+                  type="button"
+                  onClick={() => setPick(i)}
+                  aria-label={`Show screenshot ${i + 1} of ${shots.length}: ${s.alt}`}
+                  aria-pressed={i === pick}
+                  className={`aspect-[2940/1602] overflow-hidden rounded-xl ring-1 transition-all duration-500 ease-swift ${
+                    i === pick
+                      ? `opacity-100 ${warm ? 'ring-clay/70' : 'ring-water/70'}`
+                      : 'opacity-60 ring-white/10 hover:opacity-100'
+                  }`}
+                >
+                  <img
+                    src={s.src}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover object-top"
+                  />
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
         {/* ------------------------------------------------------ content */}
@@ -268,8 +300,8 @@ export function Work() {
           <div className="flex items-end lg:col-span-4">
             <Reveal delay={280}>
               <p className="max-w-[38ch] text-pretty leading-relaxed text-muted">
-                A rewards app live in Poland, SAT and IELTS prep for Uzbek students, a 3D room
-                planner and a nutrition app. Each one is here for a single engineering decision.
+                A rewards app launched in Tashkent, an AI room furnisher and a nutrition app. Each
+                one is here for a single engineering decision.
               </p>
             </Reveal>
           </div>

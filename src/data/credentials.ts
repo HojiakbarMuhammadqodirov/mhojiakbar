@@ -217,11 +217,13 @@ export const honours: Honour[] = [
     verified: true,
   },
   {
-    title: 'CodeFest hackathon',
+    title: 'CodeFest hackathon — 1st of 600, regional stage',
     issuer: 'IT-Park Tashkent Region',
     year: '2025',
     kind: 'Participation',
-    detail: 'Regional hackathon run under the Tashkent Region Governor’s Office.',
+    detail:
+      'Regional hackathon run under the Tashkent Region Governor’s Office. The certificate on ' +
+      'file records participation; the placing is from my CV.',
     verified: true,
   },
   {

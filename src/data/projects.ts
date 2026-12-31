@@ -14,24 +14,25 @@ export type Project = {
   stack: string[]
   metrics?: { value: string; label: string }[]
   href?: string
-  shot?: string
+  /** Screenshots, the first one shown large. Built by scripts/build-shots.mjs. */
+  shots?: { src: string; alt: string }[]
 }
 
 export const projects: Project[] = [
   {
     id: 'paylez',
     name: 'Paylez',
-    sub: 'CTO · rewards and relocation app for newcomers to Poland, Kraków',
+    sub: 'Co-founder & CTO · play-and-earn rewards app',
     year: '2025 — now',
     kind: 'Platform · Web · Backend · Mobile',
     status: 'Live',
     accent: 'water',
     blurb:
-      'An app for people who have just moved to Poland. Short daily games earn points, and the ' +
-      'points become vouchers scanned at a partner business’s till. Around that sit a guide to ' +
-      'banks, clinics, housing and paperwork, a currency converter, and a dashboard for the ' +
-      'businesses that fund the vouchers. I joined as project manager in 2025 and became CTO in ' +
-      '2026; I led the React rebuild of the web app, wrote most of the Node backend it runs on, ' +
+      'Short daily games earn points, and the points become vouchers scanned at a partner ' +
+      'business’s till. It launched in Tashkent and was tested at four venues in Poland. Around ' +
+      'the games sit a relocation guide to banks, clinics, housing and paperwork, a currency ' +
+      'converter, and a dashboard for the businesses that fund the vouchers. As co-founder and ' +
+      'CTO I led the React rebuild of the web app, wrote most of the Node backend it runs on, ' +
       'and am building the Flutter app.',
     problem:
       'Points here turn into real discounts at a shop counter, so anything the phone is trusted ' +
@@ -50,70 +51,45 @@ export const projects: Project[] = [
     ],
     stack: ['React 19', 'TypeScript', 'Node 22', 'PostgreSQL', 'Flutter / Dart', 'Three.js'],
     href: 'https://pay-lez.com',
-    shot: './shots/paylez.webp',
-  },
-  {
-    id: 'lumea',
-    name: 'Lumea',
-    sub: 'SAT & IELTS prep for students in Uzbekistan',
-    year: '2026',
-    kind: 'Full-stack · EdTech',
-    status: 'Prototype',
-    accent: 'clay',
-    blurb:
-      'The platform I wish had existed while I was studying for my own 1510. The public site, ' +
-      'in Uzbek and English, explains both exams, walks through a sample SAT and IELTS topic, ' +
-      'and turns a self-assessment into a week-by-week study plan. Behind the login are a ' +
-      'student dashboard, a Bluebook-style test screen, chat with an assigned teacher, and ' +
-      'panels for teachers and admins.',
-    problem:
-      'Practising for the digital SAT on paper teaches you the wrong muscle memory.',
-    solution:
-      'A test screen with Bluebook’s tools: a resizable passage pane, a highlighter with three ' +
-      'colours and underline, an answer eliminator, mark-for-review, a question navigator that ' +
-      'shows what is unanswered or flagged, a line reader and a timer you can hide. The fiddly ' +
-      'part was the highlighter — a selection that crosses element boundaries cannot simply be ' +
-      'wrapped, so it falls back to extracting and re-inserting the range, and each question ' +
-      'keeps its own marked-up passage so highlights survive moving between questions.',
-    highlights: [
-      'Student, teacher and admin workspaces on one Express API, with roles enforced by the server rather than hidden in the interface — a teacher sees and messages only their own students, and no request can change anyone’s role',
-      'Built for Uzbek students first: Uzbek by default with an English switch, prices in so’m, exam countdowns in Tashkent time, and step-by-step registration guides for the College Board and British Council / IDP',
-      'A study planner anyone can use without signing up: rate yourself on the eight SAT skill areas, or enter four IELTS band scores and an exam date, and it lays out up to eight weeks, weakest areas first',
+    shots: [
+      { src: './shots/paylez-1.webp', alt: 'Paylez home page: Play & Earn, exclusive deals' },
+      { src: './shots/paylez-2.webp', alt: 'Paylez Earn page: daily questions that earn points' },
+      { src: './shots/paylez-3.webp', alt: 'Paylez Wallet page: vouchers bought with points' },
     ],
-    stack: ['React', 'Vite', 'Tailwind', 'Express', 'JWT', 'bcrypt'],
-    href: 'https://lumea-tawny.vercel.app',
-    shot: './shots/lumea.webp',
   },
   {
     id: 'framespace',
     name: 'FrameSpace',
-    sub: 'Plan a room in 3D before you buy the furniture',
+    sub: 'See a store’s furniture in a photo of your own room',
     year: '2026',
-    kind: '3D · Full-stack',
+    kind: 'AI · 3D · Full-stack',
     status: 'Prototype',
-    accent: 'water',
+    accent: 'clay',
     blurb:
-      'A room planner in Uzbek and English. Enter the room’s size, add its windows and doors, ' +
-      'then drag furniture onto the floor of a 3D view, turn it, resize it and change its ' +
-      'colour. A cart adds up what you placed and exports the list as a PDF, and a finished ' +
-      'design can be shared as a read-only page.',
+      'A web app for furniture stores and their customers, in Uzbek, Russian and English. A ' +
+      'shopper uploads one photo of a room and picks a style, a budget and the light they want. ' +
+      'The same photo comes back furnished with real products from the catalogue, each listed ' +
+      'with its price, its store and an order button. Stores get a storefront, their orders and ' +
+      'analytics. Online payment is not connected yet.',
     problem:
-      'Every piece in the planner has to match its product’s real dimensions and change colour ' +
-      'on the spot, without a 3D model file for every item in the catalogue.',
+      'An image model will happily furnish a room with a sofa nobody sells, at a price nobody set.',
     solution:
-      'Furniture is built in code, not loaded. Nine builders — sofa, chair, table, bed, ' +
-      'shelving, TV stand, lamp, rug and plant — assemble each piece from its catalogue ' +
-      'dimensions, and wood grain and fabric weave are drawn onto a canvas at runtime. A colour ' +
-      'change rebuilds one mesh; turning and resizing are just transforms. Recommendations are ' +
-      'rule-based: each item is scored on style, room type, floor space, windows, budget and ' +
-      'rating, and comes back with the reasons it scored well.',
+      'The models choose and draw; the server decides what is real. Claude reads the photo and ' +
+      'picks three to six pieces, but only by ID from the catalogue, so it cannot invent one. ' +
+      'Prices come from the server’s own catalogue, never from the model or the browser, and if ' +
+      'the total is over budget the dearest optional pieces are dropped. Gemini then edits the ' +
+      'shopper’s photo using each product’s reference picture and real dimensions.',
     highlights: [
-      'Drag-to-place by casting the cursor onto the floor plane, with optional grid snap, undo and redo, a first-person walk mode and a time-of-day lighting slider',
-      'If the database is unreachable the API still starts: routes that need it return a clean 503, while the catalogue route sits outside that guard and serves a bundled copy, so the shop stays browsable',
-      'Shared designs sit behind a random 128-bit link, and every save keeps a snapshot of the previous layout on the server',
+      'Relight: the same room and furniture drawn again for another time of day, weather or mood, without choosing the products a second time',
+      'A 3D room builder with plan, orbit and eye-level views, where every piece can be moved, turned, resized and refinished, with undo and redo; weaker devices get simpler models',
+      'Without AI keys the whole flow still runs in a demo mode: a rule-based picker chooses by style and budget, and the product pictures are laid into the photo at their real size',
     ],
-    stack: ['React', 'TypeScript', 'Three.js', 'Zustand', 'Express', 'MongoDB'],
-    shot: './shots/framespace.webp',
+    stack: ['React 19', 'TypeScript', 'Three.js', 'Zustand', 'Express', 'Claude API', 'Gemini API'],
+    shots: [
+      { src: './shots/framespace-1.webp', alt: 'FrameSpace home page: a furnished living room in live 3D' },
+      { src: './shots/framespace-2.webp', alt: 'FrameSpace how-it-works page: from one photo to a furnished room' },
+      { src: './shots/framespace-3.webp', alt: 'FrameSpace catalogue: furniture with dimensions and prices' },
+    ],
   },
   {
     id: 'aisnackhub',
@@ -122,7 +98,7 @@ export const projects: Project[] = [
     year: '2026',
     kind: 'Web app · Health',
     status: 'Prototype',
-    accent: 'clay',
+    accent: 'water',
     blurb:
       'A web app for people in Uzbekistan who want to lose weight, gain weight or improve their ' +
       'height, in English, Russian and Uzbek. It has a catalogue of 24 foods and supplements ' +
@@ -145,7 +121,11 @@ export const projects: Project[] = [
     ],
     stack: ['React 19', 'Vite', 'Tailwind', 'React Router', 'i18next', 'Leaflet', 'Claude API'],
     href: 'https://ai-snack-hub.vercel.app',
-    shot: './shots/aisnackhub.webp',
+    shots: [
+      { src: './shots/aisnackhub-1.webp', alt: 'AI Snack Hub home page: Your Smart Health & Fitness Companion' },
+      { src: './shots/aisnackhub-2.webp', alt: 'AI Snack Hub product catalogue with filters by goal and category' },
+      { src: './shots/aisnackhub-3.webp', alt: 'AI Snack Hub store finder: a map of Tashkent' },
+    ],
   },
 ]
 
@@ -197,38 +177,101 @@ export const sideWork: SideItem[] = [
 
 export const research = [
   {
+    role: 'Research Assistant — Computer Science',
     org: 'Tashkent University of Information Technologies',
     orgShort: 'TUIT · named after Muhammad al-Khwarizmi',
-    role: 'Research Assistant — Computer Science',
     topic: 'Mathematical and software support for estimating land productivity using Z-numbers',
-    body:
-      'Contributed to a PhD project modelling land productivity under uncertainty, and wrote the ' +
-      'C++ formula implementations. Then I tested it against the Fergana Valley’s saline soil and ' +
-      'the outputs were significantly off. I had to rebuild the algorithm with regional salinity ' +
-      'coefficients embedded in the calculation itself.',
-    lesson: 'Good code has to account for variables you didn’t know existed.',
   },
   {
+    role: 'Research Assistant',
     org: 'Tashkent State Pedagogical University',
     orgShort: 'named after Nizami',
-    role: 'Research Assistant',
     topic: 'Assessing the functional literacy of students in chemistry classes',
-    body:
-      'Built the web platform the study ran on, curated its media, and supported the research ' +
-      'design behind how functional literacy was measured.',
-    lesson: 'The instrument shapes the measurement. Build it carefully.',
   },
 ]
 
+/**
+ * Built by scripts/build-research.mjs from scripts/research/salinity.cpp.
+ * They illustrate the method on a synthetic field, and the section says so.
+ * To show real material, replace the files in public/research and drop the note.
+ */
+export const researchShots = [
+  {
+    src: './research/code-salinity.webp',
+    caption: 'C++ — salinity inside the yield estimate',
+    alt: 'C++ code: a salinity response function for wheat, and a yield estimate that applies it to three soil layers.',
+  },
+  {
+    src: './research/soil-layers.webp',
+    caption: '3D — soil salinity by depth',
+    alt: 'Three stacked 3D soil layers, 0 to 90 cm deep, coloured by salinity. Three saline patches are strongest at the surface and fade with depth.',
+  },
+  {
+    src: './research/code-znumber.webp',
+    caption: 'C++ — a Z-number, and its conversion',
+    alt: 'C++ code: a Z-number structure holding a yield and its reliability, and the function that folds one into the other.',
+  },
+  {
+    src: './research/yield-surface.webp',
+    caption: '3D — estimated yield over the same field',
+    alt: 'A 3D block whose height is estimated yield, coloured by salinity. The surface drops into three pits where the soil is most saline.',
+  },
+]
+
+export type Paper = {
+  /** English rendering of the title; the papers themselves are in Uzbek. */
+  title: string
+  /** As published, in sentence case. */
+  original: string
+  authors: string[]
+  pages: string
+  doi: string
+}
+
+/** Certificates 1–3 on file; authors, pages and DOIs from the published records. */
+export const papers: Paper[] = [
+  {
+    title: 'Reducing the state budget deficit and optimising fiscal policy with digital technologies',
+    original:
+      'Davlat byudjeti taqçilligini kamaytiriş va soliq-byudjet siyosatini raqamli texnologiyalar asosida optimallaştiriş yöllari',
+    authors: ['Kudratjon Yusupov', 'Malika Xakimova', 'Hojiakbar Muhammadqodirov'],
+    pages: '1556–1561',
+    doi: '10.5281/zenodo.25555870',
+  },
+  {
+    title: 'Improving public services for business-infrastructure entities',
+    original:
+      'Tadbirkorlik infratuzilmasi subyektlariga davlat xizmatlarini körsatişni takomillaştiriş',
+    authors: ['Kudratjon Yusupov', 'Elnur Urinbayev', 'Hojiakbar Muhammadqodirov'],
+    pages: '1562–1567',
+    doi: '10.5281/zenodo.25555890',
+  },
+  {
+    title: 'Computer simulation models in teaching informatics: possibilities and methodology',
+    original:
+      'Informatika va axborot texnologiyalari fanini o‘qitishda kompyuter imitatsion modellarining imkoniyatlari va metodologiyasi',
+    authors: ['Nargiza Yusupova', 'Nozima Mo‘minova', 'Hojiakbar Muhammadqodirov'],
+    pages: '1568–1573',
+    doi: '10.5281/zenodo.25555905',
+  },
+]
+
+export const conference = {
+  name: 'Development of Digital and Innovative Technologies in the Republic of Uzbekistan: Prospects of Artificial Intelligence',
+  host: 'Silk Road University of Innovations',
+  place: 'Almalyk',
+  date: '18 December 2026',
+}
+
 export const experience = [
   {
-    role: 'CTO',
-    org: 'Paylez — Kraków, Poland',
+    role: 'Co-Founder & CTO',
+    org: 'Paylez — play-and-earn platform',
     period: '2025 — now',
     body:
-      'Joined a rewards and relocation app for newcomers to Poland as project manager in June ' +
-      '2025, and became CTO in May 2026. Led the React rebuild of its web app, wrote most of the ' +
-      'Node and PostgreSQL backend it runs on, and am building its Flutter app.',
+      'A rewards app launched in Tashkent and tested at four venues in Poland. Led the React ' +
+      'rebuild of its web app, wrote most of the Node and PostgreSQL backend it runs on, and am ' +
+      'building its Flutter app.',
   },
   {
     role: 'Head of Media — China delegation',

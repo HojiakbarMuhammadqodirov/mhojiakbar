@@ -2,25 +2,18 @@ export const profile = {
   name: 'Hojiakbar Muhammadkodirov',
   firstName: 'Hojiakbar',
   lastName: 'Muhammadkodirov',
-  role: 'World Economics & Software',
+  role: 'Software & Research',
   tagline: 'I build systems that survive contact with the real world.',
   location: 'Tashkent, Uzbekistan',
   email: 'hmuhammadqodirov23@gmail.com',
   phone: '+998 88 101 51 00',
   cvUrl: './Hojiakbar-Muhammadkodirov-CV.pdf',
 
-  university: {
-    name: 'University of World Economy and Diplomacy',
-    short: 'UWED',
-    major: 'World Economics and International Economic Relations',
-    from: 2026,
-  },
-
   /** Hero sub-copy. Three facts, no narrative. */
   intro:
-    'CTO at Paylez, a rewards app live in Poland. Research assistant on ' +
-    'land-productivity modelling under uncertainty. Studying world economics at UWED ' +
-    'in Tashkent, and writing the software for everything I work on.',
+    'Co-founder and CTO of Paylez, a rewards app launched in Tashkent. Research assistant on ' +
+    'land-productivity modelling, and co-author of three papers published in 2026. ' +
+    'I write the software for everything I work on.',
 
   /** A plain record of where and when. No anecdotes. */
   path: [
@@ -29,14 +22,9 @@ export const profile = {
     { year: '2014', place: 'Fergana', line: 'Moved again.' },
     { year: '2015', place: 'Fergana', line: 'Started at School №9.' },
     {
-      year: '2020',
+      year: '2021',
       place: 'Tashkent',
       line: 'Returned for the Specialized Muhammad al-Khwarizmi School.',
-    },
-    {
-      year: '2026',
-      place: 'Tashkent',
-      line: 'University of World Economy and Diplomacy — World Economics and International Economic Relations.',
     },
   ],
 

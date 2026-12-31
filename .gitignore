@@ -3,4 +3,6 @@ dist
 .DS_Store
 *.local
 assets-source
+# Full-size screenshots; build-shots.mjs makes the web copies.
+/Projects/
 tsconfig.tsbuildinfo
