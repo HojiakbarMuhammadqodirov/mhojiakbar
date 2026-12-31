@@ -30,8 +30,9 @@ it works from a domain root *or* a subfolder without changes.
 | **GitHub Pages** | `npm run build`, then publish `dist/` to the `gh-pages` branch. Relative paths mean `user.github.io/repo/` works as-is. |
 | **Cloudflare Pages** | Build `npm run build`, output `dist`. |
 
-Before going live, set the real domain in two places in `index.html`:
-`<link rel="canonical">` and `og:image`.
+Live at <https://hojiakbar.me> on Vercel, which deploys every push to `main`. If
+the domain changes, update `index.html`: `<link rel="canonical">`, `og:url`,
+`og:image` and the JSON-LD `url`.
 
 ---
 
